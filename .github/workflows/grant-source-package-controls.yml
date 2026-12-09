@@ -10,6 +10,11 @@ jobs:
   source-controls:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
+    env:
+      # The interpreter named in PUBLICATION_PINS.v101.json source_python_profiles:
+      # hosted Linux 3.12.3, and on macOS Xcode's Python 3.9.6, which stays fixed
+      # when the image updates Homebrew's python3.
+      SOURCE_PYTHON: ${{ matrix.os == 'macos-26' && '/usr/bin/python3' || 'python3' }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,10 +25,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Name the source-test Python
+        run: |
+          "$SOURCE_PYTHON" -I -S -B -c 'import hashlib, pathlib, platform, sys; p = pathlib.Path(sys.executable).resolve(); print(sys.platform, platform.python_version(), p, hashlib.sha256(p.read_bytes()).hexdigest())'
+
       - name: Verify publication bytes and run portable source cohorts
         timeout-minutes: 10
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PYTHON'
+          PYTHONDONTWRITEBYTECODE=1 "$SOURCE_PYTHON" - <<'PYTHON'
           import hashlib
           import importlib.util
           import json
@@ -115,7 +124,7 @@ jobs:
         if: always()
         timeout-minutes: 2
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 -I -S -B - <<'STAGING_PYTHON'
+          PYTHONDONTWRITEBYTECODE=1 "$SOURCE_PYTHON" -I -S -B - <<'STAGING_PYTHON'
           """Select contained public source evidence as regular files for hosted upload."""
           import hashlib
           import io
