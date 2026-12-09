@@ -4,7 +4,7 @@ For a fresh installed toolchain, [prepare and review a profile](prepare-toolchai
 
 MemoryBudget gives Crystal specs and CI one typed contract for limits, measurements, capabilities and verdicts. Crystal owns allocation counters. This package owns policy and verification. Your application owns the operation, useful behavior and memory allowance.
 
-This is the **0.1.1 local documentation candidate**, based on the 0.1.0 API source. Public release, ordinary-device installation and installed-agent qualification remain separate acceptance gates. The source manifest records document/example hashes; the website projection records the actual source checkout commit and its clean/dirty state.
+This is the **0.1.1 documentation**, based on the 0.1.0 API source. No release has been published yet. Public release, ordinary-device installation and installed-agent qualification remain separate acceptance gates. The source manifest records document/example hashes; the website projection records the actual source checkout commit and its clean/dirty state.
 
 Start with [the working fiber tutorial](fiber-budget.md), then [choose the right measurement](capabilities.md) and [connect it to CI](ci.md). The executable example is part of this versioned corpus. Policies live in app-owned `performance/memory_budget.json`; `shard.yml` stays package metadata.
 

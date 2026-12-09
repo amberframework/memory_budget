@@ -29,7 +29,7 @@
     },
     {
       "file": "docs/0.1.1/fiber-budget.md",
-      "sha256": "614f1d6bdb5b17d7fc793e350e9f55978672731bc32e44e1f6003acd50d11129"
+      "sha256": "68d387c22687deb27273ad04329cfd8d88717cf5290489470b29018d5c093690"
     },
     {
       "file": "docs/0.1.1/git-provider.md",
@@ -37,11 +37,11 @@
     },
     {
       "file": "docs/0.1.1/index.md",
-      "sha256": "1fb98c47a70bac5d4175fec1139af7e2880a84eeaeccb17b793c8952d4ec7cad"
+      "sha256": "05fed8c064b0c7f0483b280ee5c49f2fd0090631d89f3b3a5fc8e33f0c1974f3"
     },
     {
       "file": "docs/0.1.1/native-toolchain.md",
-      "sha256": "6c96c085bf5bb7cadeb45c6d1c37862e076f872e068e195b829c738877f6a987"
+      "sha256": "5ad7b25aae3640e37b8f4f12e854ad389650c338f929aae7408bcba28ade49b3"
     },
     {
       "file": "docs/0.1.1/prepare-toolchain.md",
@@ -49,7 +49,7 @@
     },
     {
       "file": "docs/corpus-manifest.json",
-      "sha256": "d4e6a7e23d6b9795b736a6645c102fb3aa6cdd6785e9a6facc7ed1f33c758000"
+      "sha256": "1ab744c124195adafaeb94a7384e1cff768fc3a4ab685df0e1755ea7b3a79db3"
     },
     {
       "file": "docs/corpus.json",
