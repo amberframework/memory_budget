@@ -2,7 +2,7 @@
 
 Memory Budget gives Crystal specs and CI one typed enforcement contract. Crystal owns allocation counters; this shard owns limits, measurement adapters, validation, and verdicts. Amber connects those measurements to routes, jobs, models, and native journeys.
 
-This is the unreleased 0.1.1 source candidate for the memory-budget-experiment. Publication and supported-platform receipts are tracked separately from source implementation. The intended public repository is `amberframework/memory_budget`; public source/readback and installation receipts establish that distribution boundary separately.
+This is the 0.1.1 source for the memory-budget-experiment. No release has been published yet. Publication and supported-platform receipts are tracked separately from source implementation. The intended public repository is `amberframework/memory_budget`; public source/readback and installation receipts establish that distribution boundary separately.
 
 Hosted CI is configured for executable Ruby fixtures, hash-verified bundle installation, and the documentation/skill corpus. Those checks start zero actual Crystal compiler jobs. The separate native-measurement workflow is manual and requires an operator-configured, resource-admitted runner with a reviewed schema-3 profile. Its native installation, same-binary tutorial and device qualification retain separate acceptance receipts.
 
