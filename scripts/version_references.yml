@@ -1,0 +1,38 @@
+# Where this repository shows its current version. Read by
+# scripts/version_references.rb. At a release, set `version:` in shard.yml,
+# move the versioned guide to docs/<version>/, run
+# `ruby scripts/version_references.rb write`, then refresh the hashes in
+# PACKAGE_PINS.json and docs/corpus-manifest.json, which
+# test/portable_toolchain_test.rb and the documentation check verify.
+# CI runs `check`. In every `text`, {version} stands for the version and the
+# rest is literal.
+
+# The one place the version is typed.
+source: {path: shard.yml, text: "\nversion: {version}\n"}
+
+# Text that `write` updates. Each is in its file once, or `count:` times.
+# When other text is joined to the version by a hyphen, include it.
+references:
+  - {path: src/memory_budget.cr, text: 'VERSION = "{version}"'}
+  - {path: PACKAGE_PINS.json, text: "\"package_version\": \"{version}\""}
+  - {path: docs/corpus-manifest.json, text: "\"package_version\": \"{version}\",\n  \"distribution_state\""}
+  - {path: skills/crystal-memory-budgets/SKILL.md, text: "\n  version: \"{version}\"\n"}
+  - {path: README.md, text: "This is the unreleased {version} source candidate"}
+  - {path: README.md, text: "The {version} bootstrap selects"}
+  - {path: README.md, text: "Read the [{version} guide](docs/"}
+  - {path: README.md, text: "](docs/{version}/", count: 8}
+  - {path: skills/crystal-memory-budgets/SKILL.md, text: "`docs/{version}/", count: 3}
+
+# Files searched for the current version typed anywhere else.
+scan:
+  - README.md
+  - skills/**/*.md
+
+# History stays as written: whole files, and a version right after one of
+# these words. Each docs/<version>/ folder describes its own version.
+history_files: [CHANGELOG.md]
+history_words: [since, before, until, added in, changed in, fixed in, new in]
+
+# Sentences, as {path, text}, whose numbers stay as written: another
+# project's version, a past release.
+allowed_text: []
