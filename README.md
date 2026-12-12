@@ -254,7 +254,7 @@ or executable during the run fails acceptance.
 
 ## Contribute
 
-Read [CONTRIBUTING.md](.github/CONTRIBUTING.md): claim an issue with `/claim`, then open a pull request that links it. Report a vulnerability as [SECURITY.md](SECURITY.md) describes.
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) to get started. Ask to take an issue, then link it in your pull request. Report a vulnerability as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 
