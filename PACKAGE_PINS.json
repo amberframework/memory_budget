@@ -4,6 +4,14 @@
   "package_version": "0.1.1",
   "files": [
     {
+      "file": ".github/CODE_OF_CONDUCT.md",
+      "sha256": "93765a0af8b39ffb0db8997c54fee0c6564440f2ec1cad52c2cf9790b396ea8b"
+    },
+    {
+      "file": ".github/CONTRIBUTING.md",
+      "sha256": "fd3a512f9c97d68e94bc01611cd89e0db55e9c6a7383554b60c453879e2af67b"
+    },
+    {
       "file": "LICENSE",
       "sha256": "2584d6e9cb8712edbdd32680c9a474ca7fead3dfad24a860c2bde7e42ecb2717"
     },
@@ -13,7 +21,11 @@
     },
     {
       "file": "README.md",
-      "sha256": "9ed774aa3253d5f8b28529718dc80857184e74026fa25244a76b0011a654a0e2"
+      "sha256": "60a128bc9d4c5acdf6e232e46cb3ba89968e9d506fc427feb02be6826efe6d3a"
+    },
+    {
+      "file": "SECURITY.md",
+      "sha256": "352fa20c02e9257b20efe4b4112163d2eb516fe1e8ba01af99ed59a652577021"
     },
     {
       "file": "docs/0.1.1/capabilities.md",
@@ -46,6 +58,22 @@
     {
       "file": "docs/0.1.1/prepare-toolchain.md",
       "sha256": "cdf175d9538fcd39165da44fd78fea4511eb76b665ddc162f426820bbccf170b"
+    },
+    {
+      "file": "docs/brand/badges-dark.svg",
+      "sha256": "51f8ec01e130d397579161c58d8f3b42a468dc62413abdd7170a845ff77066e1"
+    },
+    {
+      "file": "docs/brand/badges-light.svg",
+      "sha256": "27003c19d6caf59a5539bd8b0d9bbdddb0bcc7835db948a07652bc3ce58923cd"
+    },
+    {
+      "file": "docs/brand/hero-dark.svg",
+      "sha256": "e54ef457cd9c472536abccae9000c465404969ddfad38765b766518b9bb0df4f"
+    },
+    {
+      "file": "docs/brand/hero-light.svg",
+      "sha256": "5f30e8a071bfa1855f835659ce927f3909a2d4bc35ba8a17fb68641abdb148ed"
     },
     {
       "file": "docs/corpus-manifest.json",

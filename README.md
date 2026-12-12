@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.svg">
-  <img alt="Memory Budget: two bars measure the same 8 MiB of use; against a 64 MiB limit the check passes with exit 0, against a 1 KiB limit it fails with exit 2" src="docs/brand/hero-light.svg" width="100%">
+  <img alt="Memory Budget: two bars illustrate a hypothetical 8 MiB process peak; against a 64 MiB limit the check passes with exit 0, against a 1 KiB limit it fails with exit 2" src="docs/brand/hero-light.svg" width="100%">
 </picture>
 </p>
 
@@ -16,6 +16,8 @@ Memory Budget gives Crystal specs and CI one typed enforcement contract for memo
 
 > [!NOTE]
 > **Status: source only.** This is the 0.1.1 source for the memory-budget-experiment. No release has been published yet. Hosted CI runs the Ruby fixtures, the hash-verified bundle installation and the documentation and skill corpus; it starts no Crystal compiler job. The native-measurement workflow is manual and needs a resource-admitted runner with a reviewed schema-3 profile.
+
+[Start with a spec](#use-it-in-a-spec) or [run the examples](#run-the-examples-the-toolchain-and-ci).
 
 ## The idea
 
@@ -35,6 +37,8 @@ flowchart LR
   class Fail bad
 ```
 
+The banner uses a hypothetical 8 MiB process peak. The process example allocates an 8 MiB buffer and measures the lifetime peak of the entire process, including the runtime.
+
 ## Use it in a spec
 
 Require `memory_budget/spec_expectations` from the existing spec helper. For the embedded distribution, require `../performance/vendor/memory_budget/src/memory_budget/spec_expectations` instead. App-owned memory policies stay in `performance/memory_budget.json` or the typed configuration API, with package metadata in `shard.yml`. Existing latency policies retain `performance/budget.json`.
@@ -51,7 +55,6 @@ end
 
 The example operation names describe application-owned methods. The runnable programs and specs supply complete working examples. Use `within_memory_budget` with a typed `ScenarioMemoryPolicy`, or select a policy by scenario from `ScenarioMemoryContract`. Fixed-plus-per-item policies use checked arithmetic and exercise explicitly declared input sizes. Construct the inputs and policy before the measurement window.
 
-
 ## One fail-closed contract
 
 Every scenario declares its exact metric roster and scope. The checker validates nonempty policies, unique required scenarios, complete observations, matching scopes/platforms/backend revisions, and checked limits. Missing counters, incomplete C maps, unsupported required capabilities, unknown policy and evidence JSON fields, omitted readings, and exceeded limits fail acceptance. Zero is a valid explicit limit.
@@ -63,7 +66,6 @@ memory-budget check performance/memory_budget.json performance/evidence.json per
 ```
 
 Exit 0 requires every declared scenario to have an enforced pass. Exit 2 identifies a failed acceptance. The receipt names source commit, executable SHA-256, policy SHA-256, compiler identity, instrumentation mode, capabilities, and observations. Raw measurements and the report belong in CI artifacts, including failed runs.
-
 
 ## Where each measurement belongs
 
@@ -82,7 +84,6 @@ Darwin physical footprint and Linux resident memory have separate metric names. 
 
 Requested allocation bytes, live C blocks, collector reservation, and physical pages overlap. Compare each with its own limit. Freed blocks can remain resident in an allocator's retained pages.
 
-
 ## Documentation and agent skill
 
 Read the [0.1.1 guide](docs/0.1.1/index.md), [working spec](docs/0.1.1/fiber-budget.md),
@@ -94,7 +95,6 @@ corpus. Both are included in the hash-verified consumer bundle. The
 projection verifier checks Amber's pages and downloadable skill against them.
 Public source readback, normal public installation, and independent device
 qualification have their own acceptance receipts.
-
 
 ## Run the examples, the toolchain and CI
 
@@ -225,7 +225,7 @@ ruby performance/run_memory_budgets.rb --self-test
 The workflow still declares its controlled Darwin ARM64 runner and calibrated
 workload. Portable path discovery supplies reviewed prefixes, including spaces;
 it establishes no additional OS, public installation, or second-device support.
-The checked-in profile admits the recorded Darwin Alpha/Ruby/Minecart bytes.
+The checked-in Darwin profile pins crystal-alpha, Ruby and [Minecart](https://github.com/crimson-knight/shards) by hash.
 Each Linux or other Ruby/compiler combination needs an exact reviewed profile,
 its own workload calibration, and executed installation/consumer receipts.
 The separate public Homebrew/archive and actual-device qualification remains a

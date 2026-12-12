@@ -4,13 +4,18 @@ Thank you for helping. Memory Budget gives Crystal specs and CI typed memory bud
 
 This repository uses the same contributor process as [Amber](https://github.com/amberframework/amber/blob/v2-dev/.github/CONTRIBUTING.md): every change starts from an issue, one person claims it, and the pull request links it.
 
-## The steps
+## How a change starts
 
-1. **Find or file an issue.** Questions go to [GitHub Discussions on Amber](https://github.com/amberframework/amber/discussions). Open an issue from a form once there is a defect or an agreed change. A typo or a broken link needs no issue: write `No issue: <why>` in the pull request description.
-2. **Read the thread.** Read the issue, every comment, and its Development panel. If someone has claimed it, or an open pull request already fixes it, pick another issue or ask whether they want help.
-3. **Claim it.** Comment `/claim` on a line of its own. A workflow assigns you, adds the `claimed` label and replies. When someone else holds the issue, it says who and changes nothing.
-4. **Release it.** Comment `/release` on a line of its own when you stop. The workflow removes you and the label, and the issue is ready again. Your branch stays, and the next person may build on it with credit.
-5. **Open a pull request** against `main` with `Closes #N` (or `Part of #N` when the issue has several items) in its description. The **Contributor process** check fails until it links an issue that carries the `claimed` label and is assigned to the pull request's author. It runs on every pull request. A person decides the merge.
+1. Find or open an issue. Read the comments and linked pull requests to see who is working on it.
+2. Comment `/claim` on its own line. Wait for confirmation of your assignment and the `claimed` label. Retry the command if labeling was interrupted.
+3. Open a draft against `main`. Under a single `## Issue` heading, write `Closes #N` or `Part of #N` on a separate line for each issue. The check accepts one to ten distinct open issues in this repository. You must be the sole assignee of each, with the `claimed` label in place.
+4. If you stop, comment `/release` on its own line. Send one command per comment. A holder releases their own assignment. The last holder also drops the label. A maintainer with write access who is not a holder can release a reserved issue or clear its assignments. Retry an interrupted release.
+
+Every pull request runs the check. For a typo, broken link or initial rollout of this process, a maintainer with write access may request an exception under `## Issue` with `No issue:` followed by at least three words on the same line. The check verifies the author's repository permission and rejects mixed issue and exception declarations. A reviewer decides whether the reason applies before merging.
+
+The `Contributor process / claimed issue` status runs from the default branch. It refreshes after pull request edits and pushes, issue assignments, label changes, closure, reopening and claim commands. Comment `/recheck` on a line by itself on the pull request to retry. On the issue it refreshes all linked open pull requests. Commands run one at a time per issue with up to 100 waiting. If GitHub cancels a command when the queue fills, check the issue and submit it again.
+
+Run `node --test .github/contributor.test.cjs` from the root with Node.js to test the workflows against simulated GitHub responses. The board workflow adds new issues and pull requests to [Amber: open work](https://github.com/orgs/amberframework/projects/6) when a maintainer configures `AMBER_PROJECT_TOKEN` with project write access.
 
 ## Run the checks before you push
 

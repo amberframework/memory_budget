@@ -1,6 +1,5 @@
 name: Task
 description: Work that is neither a bug nor a feature, such as docs, tests, CI, a refactor or a dependency update.
-labels: ["kind:documentation"]
 body:
   - type: markdown
     attributes:
@@ -13,7 +12,7 @@ body:
       options:
         - label: I searched open and closed issues and pull requests for this, and linked any I found.
           required: true
-        - label: This is not a security problem. A security problem goes to private vulnerability reporting (SECURITY.md), never to a public issue.
+        - label: This is not a security problem. I will report security problems privately by email as described in SECURITY.md.
           required: true
   - type: textarea
     id: what

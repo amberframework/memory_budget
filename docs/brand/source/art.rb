@@ -1,7 +1,6 @@
 #!/usr/bin/ruby
 # Draws memory_budget's README art into docs/brand/: hero, badges, link-preview card source.
-# The two bars replay the README's process_memory example: a 67108864-byte
-# limit passes (exit 0) and a 1024-byte limit fails (exit 2).
+# Both bars use an illustrative peak. The example measures the whole process.
 require_relative "art_kit"
 ArtKit.setup(ARGV[0], ARGV[1], File.expand_path("..", __dir__))
 K = ArtKit
@@ -23,7 +22,7 @@ def motif(p)
   <<-M
 <g transform="translate(0 40)">
   <rect x="-24" y="-20" width="488" height="300" rx="16" fill="#{p[:panel]}" stroke="#{p[:edge]}" stroke-width="1.5"/>
-  #{K.text_at("FiraSans-SemiBold", 18, "process_memory", left: 0, baseline: 14, fill: p[:text])}
+  #{K.text_at("FiraSans-SemiBold", 18, "Hypothetical process peak", left: 0, baseline: 14, fill: p[:text])}
   #{bar(p, 64, "LIMIT 64 MiB  /  USED 8 MiB", 0.125, 438, "EXIT 0  PASS", p[:good], "grow")}
   #{bar(p, 160, "LIMIT 1 KiB  /  USED 8 MiB", 1.0, 24, "EXIT 2  FAIL", p[:bad], "grow2")}
   #{K.text_at("FiraMono-Medium", 12, "THE TICK MARKS THE LIMIT. NOT TO SCALE.", left: 0, baseline: 254, fill: p[:muted], tracking: 0.1)}
@@ -43,7 +42,7 @@ ArtKit::PALETTES.each do |mode, p|
                 subline: ["Typed budgets for allocations, processes,", "C libraries and compilers."]) +
     %(<g transform="translate(740 50)">#{motif(p)}</g>)
   K.write("hero-#{mode}.svg", K.svg(1280, 440, "Memory Budget",
-    "Two bars measure the same 8 MiB of use. Against a 64 MiB limit the bar stays short and the check exits 0; against a 1 KiB limit it runs past the tick and the check exits 2.", CSS, body))
+    "Two bars illustrate a hypothetical 8 MiB process peak. Against a 64 MiB limit the bar stays short and the check exits 0; against a 1 KiB limit it runs past the tick and the check exits 2.", CSS, body))
   K.write("badges-#{mode}.svg", K.badge_row(p, [["language", "Crystal 1.22.3"], ["toolchain", "crystal-alpha"], ["verdict", "exit 0 or 2"], ["license", "MIT"]],
     "Memory Budget facts", "Crystal 1.22.3, crystal-alpha toolchain, exit code 0 on pass and 2 on failure, MIT license."))
 end

@@ -231,7 +231,13 @@ class PortableToolchainTest < Minitest::Test
     destination = File.join(@temporary, "installed bundle consumer")
     output, errors, status = Open3.capture3(RbConfig.ruby, File.join(ROOT, "scripts", "install_bundle.rb"), destination)
     assert status.success?, output + errors
-    bootstrap_path = File.join(destination, "performance", "vendor", "memory_budget", "scripts", "budget.rb")
+    bundle = File.join(destination, "performance", "vendor", "memory_budget")
+    targets = File.read(File.join(bundle, "README.md")).scan(/(?:srcset="|src="|\]\()([^")]+)/).flatten
+    assert_includes targets, "docs/brand/hero-dark.svg"
+    targets.reject { |target| target.start_with?("https://", "#") }.each do |path|
+      assert File.file?(File.join(bundle, path)), "Missing installed README target: #{path}"
+    end
+    bootstrap_path = File.join(bundle, "scripts", "budget.rb")
     environment = @environment.merge("MEMORY_BUDGET_TOOLCHAIN_LOCK" => File.join(@package, "toolchain.normal.json"))
     result, failures, executed = Open3.capture3(environment, RbConfig.ruby, bootstrap_path, "--version", chdir: destination)
     assert executed.success?, failures
