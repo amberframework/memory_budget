@@ -8,7 +8,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/badges-dark.svg">
-  <img alt="Crystal 1.22.3, crystal-alpha toolchain, exit code 0 on pass and 2 on failure, MIT license" src="docs/brand/badges-light.svg">
+  <img alt="Crystal 1.22.3, crystal-alpha toolchain, checker exit code 0 on pass and 2 on failure, MIT license" src="docs/brand/badges-light.svg">
 </picture>
 </p>
 
@@ -22,22 +22,24 @@ Memory Budget gives Crystal specs and CI one typed enforcement contract for memo
 ## The idea
 
 ```mermaid
-flowchart LR
-  Spec["spec or CI job<br/>within_allocation_budget"] --> Counters["Crystal counters<br/>calls, bytes, footprint"]
-  Counters --> Evidence["evidence receipt<br/>executable + policy hashes"]
-  Policy["typed policy<br/>performance/memory_budget.json"] --> Checker["memory-budget check"]
-  Evidence --> Checker
-  Checker -->|every scenario passes| Pass["exit 0"]
-  Checker -->|a limit is exceeded or a reading is missing| Fail["exit 2"]
+flowchart TD
+  Spec["within_allocation_budget"] --> Counts["Fiber allocation calls and requested bytes"]
+  Counts --> Expectation["Check the limits in the spec"]
+  Expectation -->|exceeded| Failure["Failed spec · exit 1"]
+  Wrapper["CI wrapper"] --> Evidence["Measurements and hashes of the executable and policy"]
+  Evidence --> Checker["memory-budget check"]
+  Policy["Memory policy"] --> Checker
+  Checker -->|accepted| Pass["Checker exit 0"]
+  Checker -->|rejected| Fail["Checker exit 2"]
   classDef step fill:#2B3245,stroke:#DAB56E,color:#ECE7DD
   classDef good fill:#3F7A5F,stroke:#DAB56E,color:#ECE7DD
   classDef bad fill:#B23A26,stroke:#DAB56E,color:#ECE7DD
-  class Spec,Counters,Evidence,Policy,Checker step
+  class Spec,Counts,Expectation,Wrapper,Evidence,Checker,Policy step
   class Pass good
-  class Fail bad
+  class Failure,Fail bad
 ```
 
-The banner uses a hypothetical 8 MiB process peak. The process example allocates an 8 MiB buffer and measures the lifetime peak of the entire process, including the runtime.
+The operating system measures process memory separately from Crystal’s allocation counters. The banner uses a hypothetical 8 MiB process peak. The process example allocates an 8 MiB buffer and measures the lifetime peak of the entire process, including the runtime.
 
 ## Use it in a spec
 
