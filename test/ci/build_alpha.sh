@@ -6,13 +6,15 @@ commit=4dfa742dbdb623b89a1d8f8cd7da0c5df4be90ae
 export CRYSTAL="$work/bootstrap/libexec/agent-crystal-bin"
 export CRYSTAL_LIBRARY_PATH="$work/bootstrap/libexec/gc/lib"
 export CRYSTAL_CACHE_DIR="$work/build-cache"
-export LLVM_CONFIG="$(brew --prefix llvm@21)/bin/llvm-config"
+export LLVM_CONFIG
+LLVM_CONFIG="$(brew --prefix llvm@21)/bin/llvm-config"
 test "$("$LLVM_CONFIG" --version)" = 21.1.8
 case "$(uname -s)" in
   Darwin) timing=(-l) ;;
   Linux)
     timing=(-v)
-    export LD_LIBRARY_PATH="$("$LLVM_CONFIG" --libdir)"
+    export LD_LIBRARY_PATH
+    LD_LIBRARY_PATH="$("$LLVM_CONFIG" --libdir)"
     echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
     ;;
 esac

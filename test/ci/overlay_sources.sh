@@ -42,7 +42,8 @@ case "$(uname -sm)" in
     ;;
   *) echo "Unsupported overlay runner" >&2; exit 1 ;;
 esac
-while read -r platform formula revision digest; do
+# Homebrew can read standard input during installation. Keep the pins on a separate descriptor.
+while read -r platform formula revision digest <&3; do
   [[ $platform == "$tag" ]] || continue
   bottle="$formula--$revision.$tag.bottle.tar.gz"
   curl -fsSL --retry 3 -H 'Authorization: Bearer QQ==' -o "$bottle" \
@@ -53,7 +54,7 @@ while read -r platform formula revision digest; do
   fi
   brew install --ignore-dependencies "$work/$bottle"
   test "$(brew list --versions "$formula")" = "$formula $revision"
-done <<'BOTTLES'
+done 3<<'BOTTLES'
 arm64_tahoe lz4 1.11.1 9ab0175d769ca830f573defafb22b020f3e9b4e0862ee6ee9f47e0b46a29468d
 arm64_tahoe xz 5.8.5 58830f1135725271937d2a70246d6dfc63dc87212a55d0722709798f9a12686a
 arm64_tahoe zstd 1.6.0 406c93bb4ed7d09e857ba4d00e30fb72c2f6e7d610bd5e888a498b9269c957c4
@@ -82,4 +83,12 @@ if [[ $tag == arm64_tahoe ]]; then
   install_name_tool -change '@@HOMEBREW_PREFIX@@/opt/llvm@21/lib/libLLVM.dylib' \
     "$(brew --prefix llvm@21)/lib/libLLVM.dylib" bootstrap/libexec/agent-crystal-bin
   codesign -fs - bootstrap/libexec/agent-crystal-bin
+else
+  # The unpoured Linux bottle has @@HOMEBREW_PREFIX@@/lib/ld.so as its
+  # interpreter. Relocate it to the x86-64 runner's loader and pinned LLVM.
+  fetch https://github.com/NixOS/patchelf/releases/download/0.18.0/patchelf-0.18.0-x86_64.tar.gz \
+    patchelf.tar.gz ce84f2447fb7a8679e58bc54a20dc2b01b37b5802e12c57eece772a6f14bf3f0
+  tar -xzf patchelf.tar.gz ./bin/patchelf
+  bin/patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 \
+    --set-rpath "$(brew --prefix llvm@21)/lib" bootstrap/libexec/agent-crystal-bin
 fi
