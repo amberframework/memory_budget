@@ -4,18 +4,21 @@
 
 ### Changed
 
-- `runtime_overlay/crystal/system/thread.cr` moves to the `crimson-knight/crystal`
-  `v1.22.3-incremental-11` source (commit
-  `4dfa742dbdb623b89a1d8f8cd7da0c5df4be90ae`) with the `Thread#current_fiber=`
-  switch-out hook applied unchanged. incremental-11's
+- The runtime overlay (`runtime_overlay/gc/boehm.cr`, `fiber.cr` and
+  `crystal/system/thread.cr`) moves to Crystal Alpha incremental-11. Each file
+  is the `crimson-knight/crystal` `v1.22.3-incremental-11` source (commit
+  `4dfa742dbdb623b89a1d8f8cd7da0c5df4be90ae`) with memory_budget's allocation
+  tally hooks applied unchanged, and `runtime_overlay/manifest.json` names that
+  commit as the base of all three. incremental-11's
   `crystal/system/unix/pthread_mutex.cr` and `pthread_condition_variable.cr`
-  call `Thread.fork_generation`, which the incremental-1 overlay did not define,
-  so specs built against an installed incremental-11 standard library stopped
-  with `undefined method 'fork_generation' for Thread.class`. The new file
-  only adds to the incremental-1 one, so earlier 1.22.3 standard libraries
-  still build with it. `fiber.cr` and `gc/boehm.cr` are unchanged: their
-  incremental-11 sources match incremental-1's, and `runtime_overlay/manifest.json`
-  names the incremental-11 commit as the base of all three.
+  call `Thread.fork_generation`, which the incremental-1 `thread.cr` did not
+  define, so specs built against an installed incremental-11 standard library
+  stopped with `undefined method 'fork_generation' for Thread.class`. The
+  `fiber.cr` and `gc/boehm.cr` sources also changed upstream since incremental-1
+  (the interpreted-mode branches in `fiber.cr` are gone, and `gc/boehm.cr`
+  gains the wasm32 libgc setup); the overlay now carries those changes too. The
+  overlay type-checks against the incremental-1, -9, -10 and -11 standard
+  libraries.
 - The runtime overlay (`runtime_overlay/gc/boehm.cr`, `fiber.cr` and
   `crystal/system/thread.cr`) moves to Crystal 1.22.3. Each file is the
   `crimson-knight/crystal` `v1.22.3-incremental-1` source (commit

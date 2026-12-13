@@ -5,7 +5,7 @@
   "files": [
     {
       "file": "fiber.cr",
-      "sha256": "4b1dad11bee1ef9af8c6df184d3c36bb6df14119b6876b7c044f0a7bf4a03402"
+      "sha256": "325ae4c3c02b97e24d56fd7ed67fa1be5154d3187b1b33fc3bbb5fcd89056542"
     },
     {
       "file": "fiber/allocation_tally.cr",
@@ -13,7 +13,7 @@
     },
     {
       "file": "gc/boehm.cr",
-      "sha256": "6d84360c39591415c76eda71affea5ef9bc8d287ba79e5b9d3eef1a456b09a29"
+      "sha256": "79ef0dfb423cdadd402df247fb2a7e0f78074f9bc8fc51fd211e510e5fcec586"
     },
     {
       "file": "crystal/system/thread.cr",

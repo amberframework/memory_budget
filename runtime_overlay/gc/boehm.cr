@@ -1,5 +1,5 @@
 # memory_budget runtime overlay: these hooks are applied to the Crystal 1.22.3
-# runtime (crimson-knight/crystal v1.22.3-incremental-1). memory_budget
+# runtime (crimson-knight/crystal v1.22.3-incremental-11). memory_budget
 # 58c20acfed71e27cbcf207014f29d7c7b53dab18 carries the Crystal 1.21 overlay.
 {% if compare_versions(Crystal::VERSION, "1.22.3") < 0 %}
   {% raise "memory_budget runtime_overlay requires Crystal 1.22.3 or newer; this compiler is " + Crystal::VERSION + ". Use memory_budget 58c20acfed71e27cbcf207014f29d7c7b53dab18 with Crystal 1.21." %}
@@ -32,15 +32,9 @@ require "crystal/tracing"
 #
 # Darwin: `libpthread` is provided as part of `libsystem`. There's no reason to link it explicitly.
 #
-# Interpreter: Starting with glibc 2.34, `pthread` is integrated into `libc`
-# and may not even be available as a separate shared library.
-# There's always a static library for compiled mode, but `Crystal::Loader` does not support
-# static libraries. So we just skip `pthread` entirely. The symbols are still
-# available in the interpreter because they are loaded in the compiler.
-#
 # OTHERS: On other systems, we add the linker annotation here to make sure libpthread is loaded
 # before libgc which looks up symbols from libpthread.
-{% unless flag?(:win32) || flag?(:musl) || flag?(:darwin) || flag?(:android) || flag?(:wasm32) || (flag?(:interpreted) && flag?(:gnu)) %}
+{% unless flag?(:win32) || flag?(:musl) || flag?(:darwin) || flag?(:android) || flag?(:wasm32) %}
   @[Link("pthread")]
 {% end %}
 
@@ -48,21 +42,7 @@ require "crystal/tracing"
   # WASM: libgc compiled for wasm32-wasi without threads or pkg-config
   @[Link("gc")]
 {% elsif flag?(:freebsd) || flag?(:dragonfly) %}
-  {% if flag?(:interpreted) %}
-    # FIXME: We're not using the pkg-config name here because that would resolve the
-    # lib flags for libgc including `-lpthread` which the interpreter is not able
-    # to load on systems with modern libc where libpthread is only available as an
-    # (empty) static library.
-    @[Link("gc-threaded")]
-  {% else %}
-    @[Link("gc-threaded", pkg_config: "bdw-gc-threaded")]
-  {% end %}
-{% elsif flag?(:interpreted) %}
-  # FIXME: We're not using the pkg-config name here because that would resolve the
-  # lib flags for libgc including `-lpthread` which the interpreter is not able
-  # to load on systems with modern libc where libpthread is only available as an
-  # (empty) static library.
-  @[Link("gc")]
+  @[Link("gc-threaded", pkg_config: "bdw-gc-threaded")]
 {% else %}
   @[Link("gc", pkg_config: "bdw-gc")]
 {% end %}
@@ -142,7 +122,7 @@ lib LibGC
   fun set_max_heap_size = GC_set_max_heap_size(Word)
   fun set_force_unmap_on_gcollect = GC_set_force_unmap_on_gcollect(Int)
 
-  fun get_prof_stats = GC_get_prof_stats(stats : ProfStats*, size : SizeT)
+  fun get_prof_stats = GC_get_prof_stats(stats : ProfStats*, size : SizeT) : SizeT
 
   fun get_start_callback = GC_get_start_callback : Void*
   fun set_start_callback = GC_set_start_callback(callback : ->)
@@ -195,6 +175,14 @@ lib LibGC
 
   $gc_no = GC_gc_no : Word
   $bytes_found = GC_bytes_found : SignedWord
+
+  {% if flag?(:wasm32) %}
+    # The number of collections a free heap block waits before the collector
+    # returns it to the system; 0 keeps every block in the heap. bdwgc has no
+    # setter for it, only this `GC_INNER` variable, which links because the
+    # wasm32 libgc is a static archive (a shared libgc would not export it).
+    $unmap_threshold = GC_unmap_threshold : Int
+  {% end %}
   # GC_on_collection_event isn't exported.  Can't collect totals without it.
   # bytes_allocd, heap_size, unmapped_bytes are macros
 
@@ -278,6 +266,29 @@ module GC
     {% end %}
     LibGC.init
 
+    {% if flag?(:wasm32) %}
+      # The wasm32-wasi build of bdwgc knows no stack base for WASI and
+      # leaves `GC_stackbottom` at 0. Its collection trigger estimates the
+      # stack size as `GC_stackbottom - sp`, which wraps around to about
+      # 4 GiB on wasm32 and postpones every automatic collection until about
+      # 1.4 GB have been allocated, so the heap (and linear memory, which
+      # never shrinks) grows to the program's total allocation. The main
+      # stack grows down from `__stack_high`; tell the collector so before
+      # the main fiber reads its stack bottom.
+      stack_base = LibGC::StackBase.new
+      stack_base.mem_base = pointerof(LibC.__stack_high).as(Void*)
+      LibGC.set_stackbottom(nil, pointerof(stack_base))
+
+      # bdwgc returns heap blocks that stay free for a few collections to the
+      # system with munmap. WASI's emulated munmap can only release a whole
+      # region its own mmap returned, so unmapping part of the heap fails and
+      # the module aborts with an `unreachable` trap. Linear memory never
+      # shrinks anyway, so the collector keeps every block and reuses it.
+      # `GC.collect` calls `GC_gcollect`, which honors the threshold; only
+      # `GC_gcollect_and_unmap` forces an unmap, and the stdlib never calls it.
+      LibGC.unmap_threshold = 0
+    {% end %}
+
     {% unless flag?(:without_mt) %}
       @@lock = Crystal::RWLock.new
     {% end %}
@@ -287,23 +298,21 @@ module GC
     end
 
     # pushes the stack of pending fibers when the GC wants to collect memory:
-    {% unless flag?(:interpreted) %}
-      GC.before_collect do
-        Fiber.unsafe_each do |fiber|
-          fiber.push_gc_roots unless fiber.running?
-        end
-
-        {% unless flag?(:without_mt) %}
-          Thread.unsafe_each do |thread|
-            if fiber = thread.current_fiber?
-              GC.set_stackbottom(thread.gc_thread_handler, fiber.@stack.bottom)
-            end
-          end
-        {% end %}
-
-        GC.unlock_write
+    GC.before_collect do
+      Fiber.unsafe_each do |fiber|
+        fiber.push_gc_roots unless fiber.running?
       end
-    {% end %}
+
+      {% unless flag?(:without_mt) %}
+        Thread.unsafe_each do |thread|
+          if fiber = thread.current_fiber?
+            GC.set_stackbottom(thread.gc_thread_handler, fiber.@stack.bottom)
+          end
+        end
+      {% end %}
+
+      GC.unlock_write
+    end
 
     {% if flag?(:tracing) %}
       if ::Crystal::Tracing.enabled?(:gc)
@@ -410,7 +419,14 @@ module GC
 
   private def self.add_finalizer_impl(object : T) forall T
     LibGC.register_finalizer_ignore_self(object.as(Void*),
-      ->(obj, data) { obj.as(T).finalize },
+      ->(obj, data) {
+        {% if flag?(:wasm32) && !flag?(:frontend_no_fibers) %}
+          # The collector is not instrumented for fiber switches on wasm32.
+          Crystal::Asyncify.run_finalizer { obj.as(T).finalize }
+        {% else %}
+          obj.as(T).finalize
+        {% end %}
+      },
       nil, nil, nil)
     nil
   end
