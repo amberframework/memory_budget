@@ -100,12 +100,15 @@ qualification have their own acceptance receipts.
 
 ## Run the examples, the toolchain and CI
 
+> [!IMPORTANT]
+> The runtime overlay requires crystal-alpha 1.22.3 or newer within the 1.x series. On Apple silicon, the checked-in `toolchain.darwin-arm64.json` describes an older 1.21.0 build. Before running the examples, [prepare and review a profile for your installed compiler](docs/0.1.1/prepare-toolchain.md). Export the variables in that guide, including `MEMORY_BUDGET_TOOLCHAIN_LOCK` and the reviewed profile’s SHA-256. Keep them set for every command below.
+
 <!-- The sections below are the detail behind the pages above; they are collapsed so the first screen stays short. -->
 
 <details>
 <summary>Run the examples and choose a toolchain profile</summary>
 
-The checked-in toolchain profiles identify approved compiler binaries and standard-library trees by SHA-256. `scripts/budget.rb` resolves the installed `crystal-alpha` wrapper, verifies its backend and stdlib, verifies the four runtime overlay files, and runs the compiler with the counter-enabled stdlib. Every file in the prepared stdlib is checked. For a fresh installation, use the [profile-preparation CLI](docs/0.1.1/prepare-toolchain.md) to observe local bytes, retain the installation/source receipts and prepare an explicitly unadmitted draft for review.
+A reviewed profile identifies the compiler binary and standard-library tree by SHA-256. `scripts/budget.rb` resolves the installed `crystal-alpha` wrapper, verifies its backend and stdlib, verifies the four runtime overlay files, and runs the compiler with the counter-enabled stdlib. Every file in the prepared stdlib is checked. The profile preparation tool creates an unadmitted draft. Review the installation receipts and extract the approved profile before using it.
 
 The runner defaults `build`, `spec`, `run`, and `eval` to one compiler code-generation
 thread with an explicit `--threads 1`. Arguments after `--` stay with the compiled
@@ -121,11 +124,13 @@ complete match requires explicit selection. An explicit profile remains an exact
 choice, and a mismatch produces a named refusal.
 
 ```sh
+# Use the absolute path to the reviewed profile from the preparation guide.
+export MEMORY_BUDGET_TOOLCHAIN_LOCK=/absolute/reviewed-toolchain.json
 ruby scripts/toolchain_profile.rb --json
-MEMORY_BUDGET_TOOLCHAIN_LOCK=/reviewed/toolchain.json ruby scripts/budget.rb --version
+ruby scripts/budget.rb --version
 ```
 
-The first command prints the admitted paths, hashes, profile, and counter protocol
+The profile command prints the admitted paths, hashes, profile, and counter protocol
 without compiling. Discovery finds `crystal-alpha` through `PATH`, or uses the
 explicit `MEMORY_BUDGET_COMPILER` path. Static wrappers use an absolute `exec`
 backend followed by `"$@"`; quoted and shell-escaped spaces are supported. The
@@ -227,7 +232,7 @@ ruby performance/run_memory_budgets.rb --self-test
 The workflow still declares its controlled Darwin ARM64 runner and calibrated
 workload. Portable path discovery supplies reviewed prefixes, including spaces;
 it establishes no additional OS, public installation, or second-device support.
-The checked-in Darwin profile pins crystal-alpha, Ruby and [Minecart](https://github.com/crimson-knight/shards) by hash.
+The historical Darwin profile pins crystal-alpha 1.21.0, Ruby and [Minecart](https://github.com/crimson-knight/shards) by hash.
 Each Linux or other Ruby/compiler combination needs an exact reviewed profile,
 its own workload calibration, and executed installation/consumer receipts.
 The separate public Homebrew/archive and actual-device qualification remains a
