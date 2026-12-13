@@ -3,7 +3,7 @@
 # Alpha bottle and use that bottle's standard library for the -10 check.
 set -euo pipefail
 work=${1:?supply a fresh scratch directory}
-[[ ${RUNNER_ENVIRONMENT:-} == github-hosted ]] || { echo "Use a fresh GitHub-hosted runner" >&2; exit 1; }
+[[ ${OVERLAY_RUNNER:-} == github-hosted ]] || { echo "Use a fresh GitHub-hosted runner" >&2; exit 1; }
 mkdir "$work"
 cd "$work"
 
