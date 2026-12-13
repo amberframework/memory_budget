@@ -1,0 +1,76 @@
+# Where this repository shows its current version. Read by
+# scripts/version_references.rb. CI runs `check`. In every `text`, {version}
+# stands for the version and the rest is literal.
+#
+# At a release (steps 1 to 4 apply when the version changes; the first
+# release, 0.1.1, is already the version in shard.yml, so it needs only step 5):
+# 1. Set `version:` in shard.yml.
+# 2. Copy docs/<previous version>/ to docs/<version>/. Every docs/<version>/
+#    folder stays in the repository as the record of its own version, so links
+#    into older folders (CHANGELOG.md's among them) keep working. In this file,
+#    change docs/<previous version>/ to docs/<version>/ in the paths under
+#    `generated` below, and in the copied pages change the version on the lines
+#    those entries name. `check` fails until both are done; `write` leaves every
+#    docs folder alone and stops with a reminder of this step.
+# 3. Run `ruby scripts/version_references.rb write`. It updates the version and
+#    every docs/<version>/ path in README.md, the skill, PACKAGE_PINS.json,
+#    docs/corpus.json, docs/corpus-manifest.json and
+#    .github/workflows/native-memory-budgets.yml.
+# 4. Run `python3 scripts/docs/manage_corpus.py build-manifest`, which rewrites
+#    the hashes in docs/corpus-manifest.json, then set each sha256 in
+#    PACKAGE_PINS.json to the file's new hash (test/portable_toolchain_test.rb
+#    names any that differ).
+# 5. At the first release only, replace "No release has been published yet."
+#    in README.md, docs/<version>/index.md and docs/<version>/native-toolchain.md
+#    with "Published releases are on the
+#    [Releases page](https://github.com/amberframework/memory_budget/releases).",
+#    then repeat step 4 for the new hashes.
+# When a page joins or leaves the docs roster, change the matching `count:`.
+
+# The one place the version is typed.
+source: {path: shard.yml, text: "\nversion: {version}\n"}
+
+# Text that `write` updates. Each is in its file once, or `count:` times.
+# When other text is joined to the version by a hyphen, include it.
+references:
+  - {path: src/memory_budget.cr, text: 'VERSION = "{version}"'}
+  - {path: PACKAGE_PINS.json, text: "\"package_version\": \"{version}\""}
+  - {path: docs/corpus-manifest.json, text: "\"package_version\": \"{version}\",\n  \"distribution_state\""}
+  - {path: docs/corpus.json, text: "\"package_version\": \"{version}\",\n  \"distribution_state\""}
+  - {path: docs/corpus.json, text: "\"public_prefix\": \"public/memory-budget-docs/{version}\""}
+  - {path: docs/corpus.json, text: "\"docs/{version}/", count: 8}
+  - {path: docs/corpus-manifest.json, text: "\"file\": \"docs/{version}/", count: 8}
+  - {path: PACKAGE_PINS.json, text: "\"file\": \"docs/{version}/", count: 8}
+  - {path: .github/workflows/native-memory-budgets.yml, text: "$bundle/docs/{version}/examples/"}
+  - {path: skills/crystal-memory-budgets/SKILL.md, text: "\n  version: \"{version}\"\n"}
+  - {path: README.md, text: "This is the {version} source for the memory-budget-experiment."}
+  - {path: README.md, text: "The {version} bootstrap selects"}
+  - {path: README.md, text: "Read the [{version} guide](docs/"}
+  - {path: README.md, text: "](docs/{version}/", count: 8}
+  - {path: skills/crystal-memory-budgets/SKILL.md, text: "`docs/{version}/", count: 3}
+
+# The version each page of the current docs folder names. `check` holds these
+# like any reference; `write` edits no docs folder (an old folder keeps its own
+# version) and instead runs the command, which names release step 2.
+generated:
+  - command: [ruby, -e, 'abort "Release step 2 in scripts/version_references.yml: copy the docs folder, point the generated paths at it, and change the version its pages name"']
+    files:
+      - {path: docs/0.1.1/index.md, text: "This is the **{version} documentation**"}
+      - {path: docs/0.1.1/fiber-budget.md, text: "This page belongs to the {version} documentation."}
+      - {path: docs/0.1.1/fiber-budget.md, text: "docs/{version}/examples/fiber_budget_spec.cr", count: 2}
+      - {path: docs/0.1.1/native-toolchain.md, text: "This exact source has package version {version}."}
+
+# Files searched for the current version typed anywhere else.
+scan:
+  - README.md
+  - skills/**/*.md
+
+# History stays as written: whole files, and a version right after one of
+# these words. Each docs/<version>/ folder describes its own version and
+# stays as written (release step 2).
+history_files: [CHANGELOG.md]
+history_words: [since, before, until, added in, changed in, fixed in, new in]
+
+# Sentences, as {path, text}, whose numbers stay as written: another
+# project's version, a past release.
+allowed_text: []

@@ -2,7 +2,7 @@
 
 One record construction is a useful small starting operation. This tutorial keeps the record in an existing preallocated collection, checks its value, and measures only construction/append. The sample model and helper are the same source-verified public API used by the package examples.
 
-This page belongs to the 0.1.1 local candidate. Its execution receipt records which compiler/profile and example bytes actually ran; ordinary public installations and independent installed-agent tasks retain their separate gates.
+This page belongs to the 0.1.1 documentation. Its execution receipt records which compiler/profile and example bytes actually ran; ordinary public installations and independent installed-agent tasks retain their separate gates.
 
 ## Where the examples go
 

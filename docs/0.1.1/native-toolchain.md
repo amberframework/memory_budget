@@ -70,7 +70,7 @@ Require the expected provider images and hash every ordinary loaded image; bind 
 
 ## Private Darwin and ELF helper candidate
 
-This exact-source candidate retains package version0.1.1 and remains unreleased. Its base is public commit `a7e57b1559e0c2457d334a843bcc487fdbaeebb2`; candidate source and package hashes identify the changed bytes. Native manifest schemas are independent of the package version and toolchain-profile schema.
+This exact source has package version 0.1.1. No release has been published yet. Its base is public commit `a7e57b1559e0c2457d334a843bcc487fdbaeebb2`; candidate source and package hashes identify the changed bytes. Native manifest schemas are independent of the package version and toolchain-profile schema.
 
 The native schema1 API remains `NativeEnvironment.admit(expected_sha256, manifest_path).environment` with the existing Darwin environment: `CRYSTAL_LIBRARY_PATH`, `DYLD_LIBRARY_PATH`, `PKG_CONFIG_LIBDIR`, and `PKG_CONFIG_PATH`. `loader_trace:true` selects `DYLD_PRINT_LIBRARIES=1`; false explicitly removes that trace variable. Valid schema1 behavior remains the legacy contract.
 

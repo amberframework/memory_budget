@@ -4,6 +4,14 @@
   "package_version": "0.1.1",
   "files": [
     {
+      "file": ".github/CODE_OF_CONDUCT.md",
+      "sha256": "93765a0af8b39ffb0db8997c54fee0c6564440f2ec1cad52c2cf9790b396ea8b"
+    },
+    {
+      "file": ".github/CONTRIBUTING.md",
+      "sha256": "f01b5a64bb1515af3edb6283b359bba5094afbe147e4b06c429a47f456ebf766"
+    },
+    {
       "file": "LICENSE",
       "sha256": "2584d6e9cb8712edbdd32680c9a474ca7fead3dfad24a860c2bde7e42ecb2717"
     },
@@ -13,7 +21,11 @@
     },
     {
       "file": "README.md",
-      "sha256": "7e2207c6f80adcf759c8bfcfda23f141795647a1c541967a3d0fcd1a28c72516"
+      "sha256": "c5e19fbf7658f492d85f3c1051861083e7df801c2b4e4e381101fb381edbfe18"
+    },
+    {
+      "file": "SECURITY.md",
+      "sha256": "352fa20c02e9257b20efe4b4112163d2eb516fe1e8ba01af99ed59a652577021"
     },
     {
       "file": "docs/0.1.1/capabilities.md",
@@ -29,7 +41,7 @@
     },
     {
       "file": "docs/0.1.1/fiber-budget.md",
-      "sha256": "614f1d6bdb5b17d7fc793e350e9f55978672731bc32e44e1f6003acd50d11129"
+      "sha256": "68d387c22687deb27273ad04329cfd8d88717cf5290489470b29018d5c093690"
     },
     {
       "file": "docs/0.1.1/git-provider.md",
@@ -37,19 +49,35 @@
     },
     {
       "file": "docs/0.1.1/index.md",
-      "sha256": "1fb98c47a70bac5d4175fec1139af7e2880a84eeaeccb17b793c8952d4ec7cad"
+      "sha256": "05fed8c064b0c7f0483b280ee5c49f2fd0090631d89f3b3a5fc8e33f0c1974f3"
     },
     {
       "file": "docs/0.1.1/native-toolchain.md",
-      "sha256": "6c96c085bf5bb7cadeb45c6d1c37862e076f872e068e195b829c738877f6a987"
+      "sha256": "5ad7b25aae3640e37b8f4f12e854ad389650c338f929aae7408bcba28ade49b3"
     },
     {
       "file": "docs/0.1.1/prepare-toolchain.md",
       "sha256": "cdf175d9538fcd39165da44fd78fea4511eb76b665ddc162f426820bbccf170b"
     },
     {
+      "file": "docs/brand/badges-dark.svg",
+      "sha256": "627fb08a171842f517cd47ce4766db6bca796dafd3d88cb530f56276e8b87bdd"
+    },
+    {
+      "file": "docs/brand/badges-light.svg",
+      "sha256": "6f859292fe984364ea75f5e7d6dbaea7f716d154c799f87554810f4ceb793b09"
+    },
+    {
+      "file": "docs/brand/hero-dark.svg",
+      "sha256": "e54ef457cd9c472536abccae9000c465404969ddfad38765b766518b9bb0df4f"
+    },
+    {
+      "file": "docs/brand/hero-light.svg",
+      "sha256": "5f30e8a071bfa1855f835659ce927f3909a2d4bc35ba8a17fb68641abdb148ed"
+    },
+    {
       "file": "docs/corpus-manifest.json",
-      "sha256": "d4e6a7e23d6b9795b736a6645c102fb3aa6cdd6785e9a6facc7ed1f33c758000"
+      "sha256": "1ab744c124195adafaeb94a7384e1cff768fc3a4ab685df0e1755ea7b3a79db3"
     },
     {
       "file": "docs/corpus.json",

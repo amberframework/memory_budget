@@ -10,6 +10,16 @@ jobs:
   source-controls:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
+    env:
+      # Each job runs a Python that PUBLICATION_PINS.v101.json source_python_profiles
+      # names. Hosted Linux runs the 3.12.3 profile. Hosted macOS now runs the
+      # profile the v101 README calls the local Xcode 3.9.6 source-review profile:
+      # the Python of Xcode 26.6, named by DEVELOPER_DIR so an image update that
+      # changes the default Xcode leaves it alone. No hosted job runs the 3.15.0
+      # profile, which the image no longer ships. The job fails, naming the cause,
+      # only when the image drops Xcode 26.6.
+      SOURCE_PYTHON: ${{ matrix.os == 'macos-26' && '/usr/bin/python3' || 'python3' }}
+      DEVELOPER_DIR: ${{ matrix.os == 'macos-26' && '/Applications/Xcode_26.6.app/Contents/Developer' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -20,10 +30,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Name the source-test Python
+        run: |
+          if [ -n "$DEVELOPER_DIR" ] && [ ! -d "$DEVELOPER_DIR" ]; then
+            echo "::error::$DEVELOPER_DIR is not on this runner image. The macOS source-test Python profile (3.9.6) was recorded from Xcode 26.6; record a profile for an Xcode the image ships."
+            exit 1
+          fi
+          "$SOURCE_PYTHON" -I -S -B -c 'import hashlib, pathlib, platform, sys; p = pathlib.Path(sys.executable).resolve(); print(sys.platform, platform.python_version(), p, hashlib.sha256(p.read_bytes()).hexdigest())'
+
       - name: Verify publication bytes and run portable source cohorts
         timeout-minutes: 10
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 - <<'PYTHON'
+          PYTHONDONTWRITEBYTECODE=1 "$SOURCE_PYTHON" - <<'PYTHON'
           import hashlib
           import importlib.util
           import json
@@ -115,7 +133,7 @@ jobs:
         if: always()
         timeout-minutes: 2
         run: |
-          PYTHONDONTWRITEBYTECODE=1 python3 -I -S -B - <<'STAGING_PYTHON'
+          PYTHONDONTWRITEBYTECODE=1 "$SOURCE_PYTHON" -I -S -B - <<'STAGING_PYTHON'
           """Select contained public source evidence as regular files for hosted upload."""
           import hashlib
           import io
