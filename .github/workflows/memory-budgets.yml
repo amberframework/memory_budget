@@ -1,4 +1,4 @@
-name: Portable source and installation fixtures
+name: Runtime overlay and portable fixtures
 on:
   pull_request:
   push:
@@ -6,6 +6,39 @@ on:
 permissions:
   contents: read
 jobs:
+  runtime-overlay:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, ubuntu-24.04]
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Add the preinstalled Homebrew to PATH
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Install the pinned bootstrap and standard library fixtures
+        env:
+          OVERLAY_RUNNER: ${{ runner.environment }}
+        run: bash test/ci/overlay_sources.sh "$RUNNER_TEMP/overlay"
+      - name: Build and install crystal-alpha 1.22.3-incremental-11
+        timeout-minutes: 14
+        run: bash test/ci/build_alpha.sh "$RUNNER_TEMP/overlay"
+      - name: Check the version boundaries and run the instrumented specs
+        timeout-minutes: 8
+        run: |
+          timing=-l
+          if [[ "$RUNNER_OS" == Linux ]]; then timing=-v; fi
+          /usr/bin/time "$timing" ruby test/ci/runtime_overlay_test.rb "$RUNNER_TEMP/overlay" --verbose
+
   portable-fixtures:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -33,7 +66,7 @@ jobs:
               MEMORY_BUDGET_TEST_OUTPUT_PARENT=/tmp ruby test/native_platform_behavior.rb /tmp/native-platform-behavior > /results/native-platform.stdout 2> /results/native-platform.stderr
               ruby -rjson -e "r=JSON.parse(File.read(ARGV.fetch(0))); abort \"Incomplete native platform fixture cohort\" unless r.fetch(\"passed\") && r.fetch(\"test_count\")==27 && r.fetch(\"cases\").all?{|v| v.fetch(\"passed\")} && r.fetch(\"ELF_link_or_loaded_provider_acceptance\")==false" /tmp/native-platform-behavior/RESULT.json
               ruby scripts/install_bundle.rb "/tmp/ordinary consumer" > /results/bundle-install.stdout
-              ruby -rjson -rdigest -e "root=ARGV.fetch(0); p=JSON.parse(File.read(File.join(root,\"PACKAGE_PINS.json\"))); p.fetch(\"files\").each{|r| abort \"Installed bundle drift\" unless Digest::SHA256.file(File.join(root,r.fetch(\"file\"))).hexdigest==r.fetch(\"sha256\")}; puts JSON.pretty_generate({scope: \"Hash-verified bundle and executable Ruby fixtures; actual Crystal compiler jobs remain zero\", files:p.fetch(\"files\").size, package_version:p.fetch(\"package_version\")})" "/tmp/ordinary consumer/performance/vendor/memory_budget" > /results/installed-bundle.json
+              ruby -rjson -rdigest -e "root=ARGV.fetch(0); p=JSON.parse(File.read(File.join(root,\"PACKAGE_PINS.json\"))); p.fetch(\"files\").each{|r| abort \"Installed bundle drift\" unless Digest::SHA256.file(File.join(root,r.fetch(\"file\"))).hexdigest==r.fetch(\"sha256\")}; puts JSON.pretty_generate({scope: \"Hash-verified bundle and executable Ruby fixtures. The runtime-overlay job exercises Crystal separately.\", files:p.fetch(\"files\").size, package_version:p.fetch(\"package_version\")})" "/tmp/ordinary consumer/performance/vendor/memory_budget" > /results/installed-bundle.json
             '
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         if: always()
