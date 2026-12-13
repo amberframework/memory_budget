@@ -34,7 +34,10 @@ jobs:
         run: bash test/ci/build_alpha.sh "$RUNNER_TEMP/overlay"
       - name: Check the version boundaries and run the instrumented specs
         timeout-minutes: 8
-        run: ruby test/ci/runtime_overlay_test.rb "$RUNNER_TEMP/overlay"
+        run: |
+          timing=-l
+          if [[ "$RUNNER_OS" == Linux ]]; then timing=-v; fi
+          /usr/bin/time "$timing" ruby test/ci/runtime_overlay_test.rb "$RUNNER_TEMP/overlay" --verbose
 
   portable-fixtures:
     runs-on: ubuntu-24.04
