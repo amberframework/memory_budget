@@ -45,6 +45,8 @@ The operating system measures process memory separately from Crystal’s allocat
 
 Require `memory_budget/spec_expectations` from the existing spec helper. For the embedded distribution, require `../performance/vendor/memory_budget/src/memory_budget/spec_expectations` instead. App-owned memory policies stay in `performance/memory_budget.json` or the typed configuration API, with package metadata in `shard.yml`. Existing latency policies retain `performance/budget.json`.
 
+Both helpers require the verified runtime overlay. Compile the spec with `-Dfiber_allocation_tally` to enable the counters. The [working spec](docs/0.1.1/fiber-budget.md) shows how to build once and exercise both a passing and a failing run.
+
 ```crystal
 within_allocation_budget("render_summary", calls: 4, bytes: 256) do
   render_summary
@@ -88,7 +90,7 @@ Requested allocation bytes, live C blocks, collector reservation, and physical p
 
 ## Documentation and agent skill
 
-Read the [0.1.1 guide](docs/0.1.1/index.md), [working spec](docs/0.1.1/fiber-budget.md),
+Read the [0.1.1 guide](docs/0.1.1/index.md),
 [capability table](docs/0.1.1/capabilities.md), [CI guide](docs/0.1.1/ci.md), and
 [native toolchain guide](docs/0.1.1/native-toolchain.md).
 The [agent skill](skills/crystal-memory-budgets/SKILL.md) uses the same versioned
