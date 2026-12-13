@@ -21,7 +21,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "a4ba50b33041930c66e882a24958060548193072ccddab48c460cbbd6eeaf12f"
+      "sha256": "c5e19fbf7658f492d85f3c1051861083e7df801c2b4e4e381101fb381edbfe18"
     },
     {
       "file": "SECURITY.md",
@@ -113,7 +113,7 @@
     },
     {
       "file": "runtime_overlay/crystal/system/thread.cr",
-      "sha256": "3f93e4f218d9b55930a1cd488b7aad7a87861155518adf27009d9623707c68e3"
+      "sha256": "329190dc6d79862f73ef45a6b2a9322a6bedd8101323fcb4923bdb4c8143a201"
     },
     {
       "file": "runtime_overlay/fiber.cr",
@@ -129,7 +129,7 @@
     },
     {
       "file": "runtime_overlay/manifest.json",
-      "sha256": "3fee2014d4901e797376cabcca77edf8824d4512d57d06cf830e18b276b287ba"
+      "sha256": "850c5f45509980fb2e1de441ef9cd293c5f0607a08e689d4fc5ab7982bd49afc"
     },
     {
       "file": "scripts/budget.rb",

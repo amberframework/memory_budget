@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "base_commit": "8ccce497524ef3e35fdc48c487854ab0743b0541",
+  "base_commit": "4dfa742dbdb623b89a1d8f8cd7da0c5df4be90ae",
   "counter_protocol": 1,
   "files": [
     {
@@ -17,7 +17,7 @@
     },
     {
       "file": "crystal/system/thread.cr",
-      "sha256": "3f93e4f218d9b55930a1cd488b7aad7a87861155518adf27009d9623707c68e3"
+      "sha256": "329190dc6d79862f73ef45a6b2a9322a6bedd8101323fcb4923bdb4c8143a201"
     }
   ]
 }
