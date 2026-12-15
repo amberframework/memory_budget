@@ -1,0 +1,5 @@
+# Release checklist
+
+1. Run the macOS workflows manually on the release commit (`gh workflow run memory-budgets.yml -R amberframework/memory_budget --ref <release branch>` and `gh workflow run grant-source-package-controls.yml -R amberframework/memory_budget --ref <release branch>`, or Actions > Runtime overlay and portable fixtures and Actions > Grant source package controls > Run workflow) and wait for every macOS job to pass before tagging. A push to a `release/**` branch starts both as well. Pull requests and default-branch pushes skip macOS until our own macOS test VMs take over.
+2. Follow the version steps at the top of `scripts/version_references.yml` (set `version:` in `shard.yml`, the docs folder, `ruby scripts/version_references.rb write`, the corpus manifest and `PACKAGE_PINS.json` hashes), and merge the release pull request.
+3. Tag the merge commit with the version from `shard.yml` and push the tag: `git tag vX.Y.Z <merge commit>` and `git push origin vX.Y.Z`. The tag push runs the macOS jobs of both workflows again.
