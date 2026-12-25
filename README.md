@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.svg">
-  <img alt="Memory Budget: two bars illustrate a hypothetical 8 MiB process peak; against a 64 MiB limit the check passes with exit 0, against a 1 KiB limit it fails with exit 2" src="docs/brand/hero-light.svg" width="100%">
+  <img alt="Memory Budget: a memory limit that fails the build. An example program used 8 MiB: against a 64 MiB limit the check passes, against a 4 MiB limit it fails" src="docs/brand/hero-light.svg" width="100%">
 </picture>
 </p>
 
