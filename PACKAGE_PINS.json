@@ -69,11 +69,11 @@
     },
     {
       "file": "docs/brand/hero-dark.svg",
-      "sha256": "da2abf97838bc559333d3a3ec3658db9d76232f6fb15803694e077f397b894c1"
+      "sha256": "1bdb93b4312becd6588a9ba3056a90100ccb2c1d96b6dacd87ca6761ed33491e"
     },
     {
       "file": "docs/brand/hero-light.svg",
-      "sha256": "9e1e2a26f97a2f3e55d7f39e3cd15643c37dfee21fe8cc3f33ad855776839a6a"
+      "sha256": "dc478446f9dfb803e6c454f7e581f7fc7e054ecbe9bfa820e4ac2ee9251c966a"
     },
     {
       "file": "docs/corpus-manifest.json",
