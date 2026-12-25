@@ -21,7 +21,7 @@
     },
     {
       "file": "README.md",
-      "sha256": "074869e3d214adde68abc60454b3d621efe1995a96156678fbda498f481ead08"
+      "sha256": "ec85593ffa3a866785df6e654b172f832b355b2f071644f345dae5d2f6e5cb90"
     },
     {
       "file": "SECURITY.md",
@@ -69,11 +69,11 @@
     },
     {
       "file": "docs/brand/hero-dark.svg",
-      "sha256": "69bb52e146fe570f142bd19f07eb42404bcc00462151fe07dec7ac051acf6fa7"
+      "sha256": "da2abf97838bc559333d3a3ec3658db9d76232f6fb15803694e077f397b894c1"
     },
     {
       "file": "docs/brand/hero-light.svg",
-      "sha256": "bb599a2a9e62635ec4e42b8ca22bf3298d9d43b8b51c88e0732a0a8e80393744"
+      "sha256": "9e1e2a26f97a2f3e55d7f39e3cd15643c37dfee21fe8cc3f33ad855776839a6a"
     },
     {
       "file": "docs/corpus-manifest.json",
